@@ -82,7 +82,6 @@ export default function Auth({ cadastro, navegar, autenticar }) {
               {cadastro ? 'Entrar' : 'Criar conta'}
             </button>
           </p>
-          <div className="demo"><strong>Modo demonstração</strong><br />Login: demo@gamevault.com · Senha: demo123<br />Não use senhas reais. Cadastro simulado sem persistência.</div>
         </form>
       </section>
     </div>

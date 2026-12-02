@@ -43,6 +43,8 @@ export default function Detalhes({ jogo, categorias, navegar, excluir }) {
       </div>
       <section className="panel description">
         <h2>Descrição</h2>
+        {jogo.publicadora && <p>Publicadora: {jogo.publicadora}</p>}
+        {jogo.gameUrl && <p>Site do jogo: {jogo.gameUrl}</p>}
         <p>
           {jogo.descricao || 'Nenhuma descrição cadastrada.'}
         </p>

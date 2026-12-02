@@ -17,14 +17,20 @@ export default function App() {
   const [categorias, setCategorias] = useState([]);
   const [mensagem, setMensagem] = useState(null);
   const [confirmacao, setConfirmacao] = useState(null);
+  const [carregando, setCarregando] = useState(false);
 
   async function carregar() {
+    setCarregando(true);
     try {
       setJogos(await api.listarJogos());
       setCategorias(await api.listarCategorias());
     } catch (e) {
       avisar(e.message, true);
+      return false;
+    } finally {
+      setCarregando(false);
     }
+    return true;
   }
 
   useEffect(() => {
@@ -54,7 +60,14 @@ export default function App() {
     navegar('catalogo');
   }
 
-  function sair() {
+  async function sair() {
+    try {
+      await api.sair();
+    } catch (e) {
+      // A sessão local é encerrada mesmo sem conexão.
+    }
+    setJogos([]);
+    setCategorias([]);
     setUsuario(null);
     setMensagem(null);
     setConfirmacao(null);
@@ -64,9 +77,9 @@ export default function App() {
   async function salvarJogo(dados, id) {
     try {
       await api.salvarJogo(dados, id);
-      await carregar();
+      const atualizado = await carregar();
       navegar('catalogo');
-      avisar('Jogo salvo com sucesso!');
+      if (atualizado) avisar('Jogo salvo com sucesso!');
     } catch (e) {
       avisar(e.message, true);
     }
@@ -75,8 +88,8 @@ export default function App() {
   async function salvarCategoria(nome, id) {
     try {
       await api.salvarCategoria(nome, id);
-      await carregar();
-      avisar('Categoria salva com sucesso!');
+      const atualizado = await carregar();
+      if (atualizado) avisar('Categoria salva com sucesso!');
       return true;
     } catch (e) {
       avisar(e.message, true);
@@ -93,8 +106,8 @@ export default function App() {
         navegar('catalogo');
       } else
         await api.excluirCategoria(item.id);
-      await carregar();
-      avisar('Registro excluído com sucesso!');
+      const atualizado = await carregar();
+      if (atualizado) avisar('Registro excluído com sucesso!');
     } catch (e) {
       avisar(e.message, true);
     }
@@ -119,6 +132,7 @@ export default function App() {
       navegar={navegar}
       sair={sair}
     >
+      {carregando && <p role="status">Carregando dados...</p>}
       {pagina === 'catalogo' && <Catalogo
         jogos={jogos}
         categorias={categorias}

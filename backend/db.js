@@ -5,7 +5,8 @@ const conexao = mysql.createPool({
     port: 3306,
     user: "root",
     password: "",
-    database: "jogos"
+    database: "jogos",
+    dateStrings: true
 });
 
 module.exports = conexao;

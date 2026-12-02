@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, Save } from 'lucide-react';
 import { Capa, Tags, dataFormatada } from '../components/GameCard.jsx';
 
-const vazio = { nome: '', desenvolvedora: '', dataLancamento: '', plataformas: [], categorias: [], descricao: '', capa: '' };
+const vazio = { nome: '', desenvolvedora: '', dataLancamento: '', plataformas: [], categorias: [], descricao: '', capa: '', publicadora: '', gameUrl: '' };
 const plataformas = ['PC', 'PlayStation', 'Xbox', 'Nintendo Switch', 'Mobile'];
 
 export default function JogoForm({ jogo, categorias, navegar, salvar }) {
@@ -52,10 +52,13 @@ export default function JogoForm({ jogo, categorias, navegar, salvar }) {
             value={dados.dataLancamento}
             onChange={e => alterar('dataLancamento', e.target.value)}
           /></label>
+          <label>Publicadora<input value={dados.publicadora} onChange={e => alterar('publicadora', e.target.value)} maxLength={150} /></label>
+          <label>URL da capa<input value={dados.capa} onChange={e => alterar('capa', e.target.value)} maxLength={500} /></label>
+          <label>URL do jogo<input value={dados.gameUrl} onChange={e => alterar('gameUrl', e.target.value)} maxLength={500} /></label>
           <fieldset>
             <legend>Plataformas</legend>
             <div className="choices">
-              {plataformas.map(p => <label key={p} className="choice">
+              {[...new Set([...plataformas, ...dados.plataformas])].map(p => <label key={p} className="choice">
                 <input
                   type="checkbox"
                   checked={dados.plataformas.includes(p)}
